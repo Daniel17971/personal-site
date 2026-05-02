@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+:root {
+  --background:  #0f0f0f;
+  --foreground:  #f0f0f0;
+
+  /* UI colours — borders, shadows, fills (non-text, 3:1 rule applies) */
+  --neon-indigo: #6366f1;
+  --neon-violet: #8b5cf6;
+  --neon-blue:   #3b82f6;
+
+  /* Text-safe colours — lightened to meet 4.5:1 on #0f0f0f */
+  --neon-indigo-text: #818cf8;  /* 6.1:1 on bg */
+  --btn-indigo:       #4f46e5;  /* button/tag fill — 5.9:1 with white text */
+
+  /* Shadow system */
+  --shadow-card:       4px 4px 0 var(--neon-indigo);
+  --shadow-card-hover: 6px 6px 0 var(--neon-violet);
+  --shadow-btn:        3px 3px 0 var(--neon-blue);
+  --shadow-btn-hover:  5px 5px 0 var(--neon-indigo);
+}
+
+@theme inline {
+  --color-background:        var(--background);
+  --color-foreground:        var(--foreground);
+  --color-neon-indigo:       var(--neon-indigo);
+  --color-neon-violet:       var(--neon-violet);
+  --color-neon-blue:         var(--neon-blue);
+  --color-neon-indigo-text:  var(--neon-indigo-text);
+  --color-btn-indigo:        var(--btn-indigo);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Global focus indicator — SC 2.4.7 / 2.4.11 */
+:focus-visible {
+  outline: 2px solid var(--neon-violet);
+  outline-offset: 3px;
+}
+
+@layer utilities {
+  .brutal-card {
+    border: 2px solid var(--neon-indigo);
+    box-shadow: var(--shadow-card);
+    transition: transform 150ms ease, box-shadow 150ms ease;
+  }
+  .brutal-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  /* SC 1.4.3: button fill darkened to #4f46e5 — white text is 5.9:1 */
+  .brutal-btn-primary {
+    background: var(--btn-indigo);
+    color: #fff;
+    border: 2px solid var(--neon-indigo);
+    box-shadow: var(--shadow-btn);
+    transition: box-shadow 150ms ease, transform 150ms ease;
+  }
+  .brutal-btn-primary:hover {
+    box-shadow: var(--shadow-btn-hover);
+    transform: translateY(-1px);
+  }
+
+  .brutal-btn-secondary {
+    background: transparent;
+    color: var(--foreground);
+    border: 2px solid var(--neon-violet);
+    box-shadow: 3px 3px 0 var(--neon-violet);
+    transition: box-shadow 150ms ease, transform 150ms ease;
+  }
+  .brutal-btn-secondary:hover {
+    box-shadow: 5px 5px 0 var(--neon-blue);
+    transform: translateY(-1px);
+  }
+
+  /* SC 1.4.3: tag text uses neon-indigo-text (6.1:1); hover fill uses btn-indigo (5.9:1 w/ white) */
+  .brutal-tag {
+    border: 1px solid var(--neon-indigo);
+    color: var(--neon-indigo-text);
+    background: transparent;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    transition: background 150ms ease, color 150ms ease;
+  }
+  .brutal-tag:hover {
+    background: var(--btn-indigo);
+    color: #fff;
+  }
+
+  .brutal-avatar {
+    border: 3px solid var(--neon-violet);
+    box-shadow: 4px 4px 0 var(--neon-blue);
+  }
+
+  .nav-link {
+    position: relative;
+    text-decoration: none;
+    transition: color 150ms ease;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 2px;
+    background: var(--neon-indigo);
+    transition: width 200ms ease;
+  }
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  .nav-link-active {
+    position: relative;
+  }
+  .nav-link-active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 2px;
+    background: var(--neon-violet);
+  }
+
+  .fade-in {
+    animation: fadeIn 400ms ease both;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SC 2.3.3 / technique C39 — disable all motion for users who request it */
+  @media (prefers-reduced-motion: reduce) {
+    .fade-in {
+      animation: none;
+    }
+    .brutal-card,
+    .brutal-btn-primary,
+    .brutal-btn-secondary,
+    .brutal-tag {
+      transition: none;
+    }
+    .nav-link,
+    .nav-link::after {
+      transition: none;
+    }
+  }
+}
