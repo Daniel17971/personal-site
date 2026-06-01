@@ -1,9 +1,37 @@
 import Image from "next/image";
 import Link from "next/link";
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Daniel Isa",
+  jobTitle: "Software Engineer",
+  description:
+    "Full-stack software engineer specialising in cloud infrastructure, AWS, and AI tooling.",
+  email: "danielisa1922@gmail.com",
+  url: "https://danisa.co.uk",
+  sameAs: [
+    "https://github.com/Daniel17971",
+    "https://www.linkedin.com/in/daniel-i-451a73188",
+  ],
+  knowsAbout: [
+    "AWS",
+    "Terraform",
+    "Kubernetes",
+    "Python",
+    "TypeScript",
+    "AI tooling",
+    "Cloud infrastructure",
+  ],
+};
+
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <section className="mx-auto max-w-3xl px-6 py-20 sm:py-28 fade-in">
         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-8">
           <Image

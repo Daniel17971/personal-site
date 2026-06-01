@@ -2,6 +2,14 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Skills",
+  description:
+    "Technical skills of Daniel Isa: Python, TypeScript, AWS, Azure, Terraform, Kubernetes, React, and more.",
+  openGraph: {
+    title: "Skills — Daniel Isa",
+    description:
+      "Technical skills of Daniel Isa: Python, TypeScript, AWS, Azure, Terraform, Kubernetes, React, and more.",
+  },
+  alternates: { canonical: "/skills/" },
 };
 
 const categories: { name: string; items: string[] }[] = [

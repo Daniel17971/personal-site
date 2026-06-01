@@ -15,12 +15,29 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://danisa.co.uk"),
   title: {
     default: "Daniel Isa — Software Engineer",
     template: "%s — Daniel Isa",
   },
   description:
-    "Portfolio of Daniel Isa, a full-stack software engineer.",
+    "Portfolio of Daniel Isa, a full-stack software engineer specialising in cloud infrastructure, AWS, and AI tooling.",
+  openGraph: {
+    type: "website",
+    siteName: "Daniel Isa",
+    title: "Daniel Isa — Software Engineer",
+    description:
+      "Portfolio of Daniel Isa, a full-stack software engineer specialising in cloud infrastructure, AWS, and AI tooling.",
+    url: "/",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Daniel Isa — Software Engineer" }],
+  },
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({

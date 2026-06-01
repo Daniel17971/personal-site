@@ -2,10 +2,15 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Contact",
+  description: "Get in touch with Daniel Isa — software engineer based in the UK.",
+  openGraph: {
+    title: "Contact — Daniel Isa",
+    description: "Get in touch with Daniel Isa — software engineer based in the UK.",
+  },
+  alternates: { canonical: "/contact/" },
 };
 
-// TODO: replace with the canonical contact email
-const contactEmail = "TODO@example.com";
+const contactEmail = "danielisa1922@gmail.com";
 
 export default function ContactPage() {
   return (

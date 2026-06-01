@@ -2,6 +2,14 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Projects",
+  description:
+    "A selection of engineering projects by Daniel Isa — including AWS serverless rearchitecting, cloud development environments, AI orchestration, and enterprise Python SDKs.",
+  openGraph: {
+    title: "Projects — Daniel Isa",
+    description:
+      "A selection of engineering projects by Daniel Isa — including AWS serverless rearchitecting, cloud development environments, AI orchestration, and enterprise Python SDKs.",
+  },
+  alternates: { canonical: "/projects/" },
 };
 
 const projects: { title: string; blurb: string; tags: string[] }[] = [
